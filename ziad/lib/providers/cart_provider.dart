@@ -1,0 +1,32 @@
+import 'package:e_commerce_sewedy/models/cart_item_model.dart';
+import 'package:e_commerce_sewedy/services/cart_service.dart';
+import 'package:flutter/material.dart';
+
+class CartProvider extends ChangeNotifier {
+  CartModel? cartModel;
+  String? message;
+
+  Future<void> getCartById({required int userId}) async {
+    cartModel = await CartService.getCartById(userId: userId);
+    notifyListeners();
+  }
+
+  Future<void> removeProductFromCart({
+    required int userId,
+    required int productId,
+  }) async {
+    message = await CartService.removeProductFromCart(
+      userId: userId,
+      productId: productId,
+    );
+    await getCartById(userId: userId);
+  }
+
+  Future<void> addProductToCart({
+    required int userId,
+    required int productId,
+  }) async {
+    message = await CartService.addToCart(userId: userId, productId: productId);
+    await getCartById(userId: userId);
+  }
+}
